@@ -1,0 +1,22 @@
+# FinControl API — InfinityFree compatible
+Options -Indexes
+
+# Bloquear acceso directo a config y SQL
+<Files "config.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+<Files "database.sql">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# InfinityFree requiere esto para que PHP procese correctamente
+AddType application/x-httpd-php .php
+
+# Permitir headers de Authorization
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
